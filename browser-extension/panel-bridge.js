@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import "./panel.js";
 (() => {
   "use strict";
   const el = (id) => document.getElementById(id);
@@ -164,7 +165,7 @@
     try {
       if (!(await permission)) throw new Error("尚未允许访问模型服务。");
       const next=await ask("popup.direct.save",{baseUrl,key});
-      el("direct-key").value="";renderSettings(next);el("direct-status").textContent="已连接，可在输入区选择模型。";
+      el("direct-key").value="";renderSettings(next);el("direct-status").textContent="已连接，已加载 " + next.direct.models.length + " 个模型。";
     } catch(error) {el("direct-status").textContent=key?error.message.split(key).join("[已隐藏密钥]"):error.message;}
     finally {configBusy=false;el("direct-save").disabled=false;}
   });
